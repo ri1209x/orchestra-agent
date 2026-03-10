@@ -1,0 +1,11 @@
+{
+  "name": "orchestra-linear-agent",
+  "private": true,
+  "workspaces": [
+    "apps/control-plane"
+  ],
+  "scripts": {
+    "dev": "npm --workspace apps/control-plane run dev",
+    "deploy": "npm --workspace apps/control-plane run deploy"
+  }
+}
