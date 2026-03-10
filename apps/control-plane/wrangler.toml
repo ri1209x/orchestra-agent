@@ -1,0 +1,40 @@
+name = "linear-orchestra-agent"
+main = "src/index.ts"
+compatibility_date = "2026-03-10"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "linear-agent-db"
+database_id = "REPLACE_WITH_REAL_D1_DATABASE_ID"
+
+[[queues.producers]]
+queue = "linear-agent-execution"
+binding = "LINEAR_AGENT_QUEUE"
+
+[[queues.consumers]]
+queue = "linear-agent-execution"
+max_batch_size = 10
+max_batch_timeout = 5
+max_retries = 5
+dead_letter_queue = "linear-agent-execution-dlq"
+
+[[workflows]]
+name = "linear-agent-execution"
+binding = "LINEAR_EXECUTION_WORKFLOW"
+class_name = "LinearExecutionWorkflow"
+
+[[containers]]
+class_name = "OrchestraRunnerContainer"
+image = "../../containers/orchestra-runner/Dockerfile"
+instance_type = "basic"
+max_instances = 10
+
+[durable_objects]
+bindings = [
+  { name = "ORCHESTRA_RUNNER", class_name = "OrchestraRunnerContainer" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["OrchestraRunnerContainer"]
